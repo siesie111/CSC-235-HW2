@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<head>
+    <title>Student Performance EDA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Student Performance (Mathematics)</h1>
+        <p>Exploratory Data Analysis</p>
+    </header>
+
+    <main>
+        <section id="data-synopsis">
+            <h2>Data Synopsis</h2>
+            <p><strong>Source:</strong> <a href="https://archive.ics.uci.edu/dataset/320/student+performance" target="_blank">UCI Machine Learning Repository - Student Performance Dataset</a></p>
+            <p><strong>Sample:</strong> 395 students from Portuguese secondary schools (high school)</p>
+            
+            <h3>What the Data Captures</h3>
+            <ul>
+                <li>Student demographics (age)</li>
+                <li>Academic history (past failures)</li>
+                <li>Motivations (reason for school choice, higher education goals)</li>
+                <li>Study habits (weekly study time, free time)</li>
+            </ul>
+
+            <h3>Potential Biases</h3>
+            <ul>
+                <li>Only Portuguese schools - may not apply to other countries</li>
+                <li>Only high school students - may not be the same for other levels</li>
+                <li>Only students from mathematics - may not apply to other academic fields</li>
+                <li>Self-reported study time may be inaccurate</li>
+                <li>Missing students who dropped out</li>
+                <li>Data from 2008 - student behaviors may have changed</li>
+            </ul>
+        </section>
+
+        <section id="statistics">
+            <h2>Summary Statistics</h2>
+
+            <h3>Quantitative Variables</h3>
+            
+            <div class="stat-box">
+                <h4>Age</h4>
+                <p>Min: 15 | Q1: 16 | Median: 17 | Mean: 16.70 | Q3: 18 | Max: 22</p>
+                <p>Most students in this data set are 16-18 years old. 19-22 years old students might repeated grades or gapped. </p>
+            </div>
+
+            <div class="stat-box">
+                <h4>Failures</h4>
+                <p>Min: 0 | Q1: 0 | Median: 0 | Mean: 0.33 | Q3: 0 | Max: 3</p>
+                <p>Most students have never failed a class.</p>
+            </div>
+
+            <h3>Categorical Variables</h3>
+            
+            <div class="stat-box">
+                <h4>Reason for School Choice</h4>
+                <p>Course preference: 145 (37%) | Home: 109 (28%) | Reputation: 105 (27%) | Other: 36 (9%)</p>
+                <p>Most students chose their school for academic reasons.</p>
+            </div>
+
+            <div class="stat-box">
+                <h4>Wants Higher Education</h4>
+                <p>Yes: 375 (95%) | No: 20 (5%)</p>
+                <p>Almost all students want to pursue higher education (Bachelor or above, not specified here).</p>
+            </div>
+
+            <h3>Ordinal Variables</h3>
+            
+            <div class="stat-box">
+                <h4>Study Time (weekly)</h4>
+                <p>&lt;2h: 105 | 2-5h: 198 | 5-10h: 65 | &gt;10h: 27</p>
+                <p>Half of all students study 2-5 hours per week.</p>
+            </div>
+
+            <div class="stat-box">
+                <h4>Free Time (after school)</h4>
+                <p>Very low: 19 | Low: 64 | Medium: 157 | High: 115 | Very high: 40</p>
+                <p>Most students report medium to high free time.</p>
+            </div>
+        </section>
+
+        <section id="visualizations">
+            <h2>Distribution Visualizations</h2>
+
+            <h3>Quantitative Variables</h3>
+            <img src="quantitative_visualizations.png" alt="Age and Failures - Histograms and Boxplots">
+            <p>These charts show the distribution of age and failures. Histograms show frequency.</p>
+
+            <h3>Categorical and Ordinal Variables</h3>
+            <img src="categorical_ordinal_visualizations.png" alt="Reason, Higher, Studytime, Freetime - Bar Charts">
+            <p>These bar charts show how students are distributed across different categories.</p>
+        </section>
+
+        <section id="relationships">
+            <h2>Variable Relationships</h2>
+            <img src="relationship_visualizations.png" alt="Relationships between variables">
+
+            <h3>Key Findings</h3>
+            
+            <div class="stat-box">
+                <h4>1. Study Time vs Failures</h4>
+                <p>Students who study more have fewer failures</p>
+            </div>
+
+            <div class="stat-box">
+                <h4>2. Higher Education Goals vs Study Time</h4>
+                <p>Students wanting higher education study more</p>
+            </div>
+
+            <div class="stat-box">
+                <h4>3. Age vs Failures</h4>
+                <p>Older students have more failures</p>
+            </div>
+        </section>
+
+        <section id="hypotheses">
+            <h2>Testable Hypotheses</h2>
+
+            <div class="hypothesis">
+                <h3>Hypothesis 1: Study Time Reduces Academic Failure</h3>
+                <p><strong>Null:</strong> There is no relationship between study time and failures.</p>
+                <p><strong>Alternative:</strong> Students who study more have fewer failures.</p>
+                <p><strong>How EDA led here:</strong> We saw failures drop from 0.52 to 0.04 as study time increased. This clear downward trend suggests more study time helps prevent failures.</p>
+            </div>
+
+            <div class="hypothesis">
+                <h3>Hypothesis 2: Higher Education Goals Drive Better Study Habits</h3>
+                <p><strong>Null:</strong> There is no difference in study time between students who want higher ed and those who don't.</p>
+                <p><strong>Alternative:</strong> Students wanting higher education study more.</p>
+                <p><strong>How EDA led here:</strong> Students wanting higher education study 48% more (2.07 vs 1.40). This suggests academic goals motivate better study habits.</p>
+            </div>
+
+            <div class="hypothesis">
+                <h3>Hypothesis 3: Older Students Have More Academic Struggles</h3>
+                <p><strong>Null:</strong> There is no relationship between age and failures.</p>
+                <p><strong>Alternative:</strong> Older students (19+) have more failures than younger students (15-18).</p>
+                <p><strong>How EDA led here:</strong> Older students have significantly more failures. This suggests they might repeated grades due to past academic struggles.</p>
+            </div>
+
+            <div class="interactive-box" id="interactiveBox">
+                <h3>Interaction</h3>
+                <p id="message">Click the button to see examples!</p>
+                <button id="changeButton">Click Me</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Student Performance EDA - 2024</p>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+</html>

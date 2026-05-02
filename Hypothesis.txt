@@ -1,0 +1,11 @@
+Hypothesis 1: Study time vs academic failures
+Null: There is no relationship between weekly study time and the number of past class failures.
+Alternative: Students who spend more time studying per week have fewer past class failures.
+
+Hypothesis 2: Wanting higher education vs study time
+Null: There is no difference in study time between students who want higher education and those who don't.
+Alternative: Students who want to pursue higher education spend more time studying.
+
+Hypothesis 3: Age vs academic failures
+Null: There is no relationship between student's age and the number of past class failures.
+Alternative: Older students (age 19+) have significantly more past class failures than younger students (age 15-18).
